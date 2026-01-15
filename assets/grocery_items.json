@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Milk",
+    "category": "Dairy",
+    "tag": "Pending"
+  },
+  {
+    "name": "Apples",
+    "category": "Fruits",
+    "tag": "Completed"
+  }
+]
