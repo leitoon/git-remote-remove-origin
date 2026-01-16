@@ -30,22 +30,42 @@ class _AddItemDialogState extends State<AddItemDialog> {
           TextField(
             decoration: const InputDecoration(labelText: 'Item Name'),
             onChanged: (value) {
-              // add the logic to add the category item name
+              name = value;
             },
           ),
           DropdownButtonFormField<String>(
             decoration: const InputDecoration(labelText: 'Category'),
-            items: [], // add the logic to add the category list item
+            items: widget.categories
+                .where((c) => c != 'All Categories')
+                .map(
+                  (category) => DropdownMenuItem<String>(
+                    value: category,
+                    child: Text(category),
+                  ),
+                )
+                .toList(),
+
             onChanged: (value) {
-              // add the logic to add the category
-            },
+              setState(() {
+                selectedCategory = value;
+              });
+            }, // add the logic to add the category list item
           ),
           DropdownButtonFormField<String>(
             decoration: const InputDecoration(labelText: 'Tag'),
             value: selectedTag,
-            items: [], // add the logic to add the tag [eg. Pending, Bought]
+            items: ['Pending', 'Bought']
+                .map(
+                  (tag) => DropdownMenuItem<String>(
+                    value: tag,
+                    child: Text(tag),
+                  ),
+                )
+                .toList(),
             onChanged: (value) {
-              // add the logic to add the tag
+              setState(() {
+                selectedTag = value!;
+              });
             },
           ),
           if (errorMessage != null) // Show error message if exists
@@ -64,7 +84,7 @@ class _AddItemDialogState extends State<AddItemDialog> {
             backgroundColor: Color(0xFF097bbf),
           ),
           onPressed: () {
-            // add logic to close the dialog
+            Navigator.of(context).pop();
           },
           child: const Text(
             'Cancel',
@@ -76,7 +96,15 @@ class _AddItemDialogState extends State<AddItemDialog> {
             backgroundColor: Color(0xFF097bbf),
           ),
           onPressed: () {
-            // add the logic here to add the grocery item
+            if (name.isEmpty || selectedCategory == null) {
+              setState(() {
+                errorMessage = 'Please enter a name and select a category.';
+              });
+              return;
+            }
+
+            widget.onAddItem(name, selectedCategory!, selectedTag);
+            Navigator.of(context).pop();
           },
           child: const Text(
             'Add',
